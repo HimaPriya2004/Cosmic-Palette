@@ -76,6 +76,10 @@ The final K-Means model identified two photometric color-pattern groups:
 
 The groups show noticeably different multi-dimensional photometric color profiles, although some overlap remains.
 
+### Final Visualization
+
+![Cosmic Palette Clusters](cosmic_palette.png)
+
 ---
 
 ## 🛠️ Technologies

@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmic Palette | Machine Learning Project</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #080d1c;
+      color: #f1f5f9;
+      line-height: 1.7;
+    }
+
+    header {
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #27334d;
+    }
+
+    header h2 {
+      color: #a5b4fc;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 85px 20px 65px;
+      background: linear-gradient(135deg, #111b3b, #241747, #101827);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 6vw, 4rem);
+      color: #c4b5fd;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 750px;
+      margin: auto;
+      color: #cbd5e1;
+      font-size: 1.1rem;
+    }
+
+    .button {
+      display: inline-block;
+      margin: 25px 8px 0;
+      padding: 12px 22px;
+      background: #7c6cf0;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .button.secondary {
+      background: transparent;
+      border: 1px solid #a5b4fc;
+    }
+
+    section {
+      max-width: 1050px;
+      margin: auto;
+      padding: 55px 22px;
+    }
+
+    h2.section-title {
+      color: #c4b5fd;
+      font-size: 1.8rem;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: #131d32;
+      border: 1px solid #293957;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      color: #a5b4fc;
+      margin-bottom: 10px;
+    }
+
+    .visualization {
+      width: 100%;
+      max-width: 850px;
+      display: block;
+      margin: 20px auto;
+      border-radius: 12px;
+      border: 1px solid #394867;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #29234f;
+      color: #c4b5fd;
+      padding: 7px 13px;
+      border-radius: 20px;
+      margin: 5px;
+      font-size: 0.9rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #394867;
+      text-align: left;
+    }
+
+    th {
+      color: #c4b5fd;
+      background: #202b45;
+    }
+
+    .note {
+      color: #aab8ce;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      border-top: 1px solid #27334d;
+      color: #aab8ce;
+    }
+
+    a {
+      color: #a5b4fc;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav a {
+        margin: 0 7px;
+      }
+
+      table {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>🌌 Cosmic Palette</h2>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Cosmic Palette</h1>
+  <p>
+    Discovering Astronomical Color Patterns
+    with Unsupervised Machine Learning.
+    An exploration of real astronomical data
+    using K-Means clustering.
+  </p>
+
+  <a class="button"
+     href="https://github.com/HimaPriya2004/Cosmic-Palette/blob/main/README.md">
+     Explore Project
+  </a>
+
+  <a class="button secondary"
+     href="https://github.com/HimaPriya2004/Cosmic-Palette/blob/main/Cosmic_Palette_ML.ipynb">
+     View ML Notebook
+  </a>
+</div>
+
+<section id="about">
+  <h2 class="section-title">About the Project</h2>
+  <div class="card">
+    <p>
+      Cosmic Palette is a machine learning experiment
+      exploring whether unsupervised learning can
+      identify meaningful patterns in the photometric
+      colors of astronomical objects.
+    </p>
+    <br>
+    <p>
+      The project uses real Sloan Digital Sky Survey
+      (SDSS) photometric data and K-Means clustering
+      to group astronomical objects based on their
+      color profiles.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Dataset</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>500 Objects</h3>
+      <p>Sample of 500 astronomical objects from SDSS.</p>
+    </div>
+    <div class="card">
+      <h3>5 Photometric Bands</h3>
+      <p>u, g, r, i and z measurements.</p>
+    </div>
+    <div class="card">
+      <h3>4 Color Features</h3>
+      <p>u-g, g-r, r-i and i-z color indices.</p>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <h2 class="section-title">Machine Learning Approach</h2>
+  <div class="card">
+    <ol>
+      <li>Load SDSS photometric data.</li>
+      <li>Engineer astronomical color features.</li>
+      <li>Standardize features using StandardScaler.</li>
+      <li>Apply K-Means clustering.</li>
+      <li>Test different cluster counts.</li>
+      <li>Evaluate using silhouette score.</li>
+      <li>Analyze cluster profiles.</li>
+      <li>Visualize the discovered groups.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="results">
+  <h2 class="section-title">Model Selection & Results</h2>
+
+  <div class="card">
+    <h3>Silhouette Score Comparison</h3>
+    <table>
+      <tr>
+        <th>Clusters (K)</th>
+        <th>Silhouette Score</th>
+      </tr>
+      <tr><td>2</td><td>0.314</td></tr>
+      <tr><td>3</td><td>0.235</td></tr>
+      <tr><td>4</td><td>0.239</td></tr>
+      <tr><td>5</td><td>0.248</td></tr>
+    </table>
+    <p class="note">
+      K = 2 produced the highest silhouette score
+      among the tested configurations.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Final Cluster Profiles</h3>
+    <table>
+      <tr>
+        <th>Cluster</th>
+        <th>u-g</th>
+        <th>g-r</th>
+        <th>r-i</th>
+        <th>i-z</th>
+        <th>Objects</th>
+      </tr>
+      <tr>
+        <td>Cluster 0</td>
+        <td>0.44</td>
+        <td>1.43</td>
+        <td>1.25</td>
+        <td>0.63</td>
+        <td>210</td>
+      </tr>
+      <tr>
+        <td>Cluster 1</td>
+        <td>1.61</td>
+        <td>0.92</td>
+        <td>0.46</td>
+        <td>0.15</td>
+        <td>290</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Project Visualization</h3>
+    <img
+      src="cosmic_palette.png"
+      alt="Cosmic Palette astronomical color visualization"
+      class="visualization">
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Technologies Used</h2>
+  <div class="card">
+    <span class="tag">Python</span>
+    <span class="tag">Pandas</span>
+    <span class="tag">Scikit-learn</span>
+    <span class="tag">Matplotlib</span>
+    <span class="tag">K-Means</span>
+    <span class="tag">StandardScaler</span>
+    <span class="tag">Silhouette Score</span>
+    <span class="tag">Google Colab</span>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Limitations & Future Work</h2>
+  <div class="card">
+    <p>
+      This is an exploratory machine learning experiment,
+      not a scientific classification system. The clusters
+      are not automatically specific astronomical object types.
+    </p>
+    <br>
+    <p><strong>Possible future improvements:</strong></p>
+    <ul>
+      <li>Use a larger SDSS dataset.</li>
+      <li>Compare other clustering algorithms.</li>
+      <li>Include additional photometric features.</li>
+      <li>Explore dimensionality reduction using PCA.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>Cosmic Palette | Machine Learning Project</p>
+  <p>Created by Hima Priya</p>
+  <p>
+    <a href="https://github.com/HimaPriya2004/Cosmic-Palette">
+      GitHub Repository
+    </a>
+  </p>
+</footer>
+
+</body>
+</html>
